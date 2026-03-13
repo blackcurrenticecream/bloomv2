@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloom — You Bloom With Dignity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+<div class="flower-bg" id="flower-bg"></div>
+
+<!-- ═══ AUTH ═══ -->
+<div id="screen-auth" class="screen active">
+  <div class="auth-wrap">
+    <svg class="petal-svg" viewBox="0 0 120 120">
+      <g transform="translate(60,60)">
+        <ellipse cx="0" cy="-26" rx="9" ry="20" fill="#e8649a" opacity="0.9" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-26" rx="9" ry="20" fill="#f4a0c0" opacity="0.8" transform="rotate(45)"/>
+        <ellipse cx="0" cy="-26" rx="9" ry="20" fill="#c89ee0" opacity="0.8" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-26" rx="9" ry="20" fill="#e8649a" opacity="0.7" transform="rotate(135)"/>
+        <ellipse cx="0" cy="-26" rx="9" ry="20" fill="#f4a0c0" opacity="0.9" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-26" rx="9" ry="20" fill="#c89ee0" opacity="0.7" transform="rotate(225)"/>
+        <ellipse cx="0" cy="-26" rx="9" ry="20" fill="#e8649a" opacity="0.8" transform="rotate(270)"/>
+        <ellipse cx="0" cy="-26" rx="9" ry="20" fill="#f4a0c0" opacity="0.7" transform="rotate(315)"/>
+        <circle cx="0" cy="0" r="12" fill="#fdd0e4" opacity="0.95"/>
+        <circle cx="0" cy="0" r="6" fill="#fff"/>
+      </g>
+    </svg>
+    <h1 class="logo-text">Bloom</h1>
+    <p class="logo-tag">you bloom with dignity</p>
+    <div class="glass-card auth-card">
+      <p class="auth-desc">A sanctuary built just for you. 🌸<br>Your moods, your cycle, your chaos — held gently here.</p>
+      <button id="btn-google" class="google-btn">
+        <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"/></svg>
+        Continue with Google
+      </button>
+      <p class="unravel-tag">Bloom · Unravel Labs</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ONBOARDING ═══ -->
+<div id="screen-onboard" class="screen">
+  <div class="onboard-wrap">
+    <div class="glass-card onboard-card">
+      <div id="ob-step-1" class="ob-step active">
+        <div class="ob-flower">🌸</div>
+        <p class="ob-label">welcome, gorgeous</p>
+        <h2 class="ob-title">What's your name?</h2>
+        <p class="ob-sub">Epipen wants to know who he's taking care of 💉</p>
+        <input id="ob-name" class="bloom-input" type="text" placeholder="your name..." maxlength="30" />
+        <button class="bloom-btn" onclick="obNext(1)">Next →</button>
+      </div>
+      <div id="ob-step-2" class="ob-step">
+        <div class="ob-flower">🌙</div>
+        <p class="ob-label">almost there</p>
+        <h2 class="ob-title">When did your last period start?</h2>
+        <p class="ob-sub">For your Womenstrual cycle tracking. Zero judgment, all care. 🌸</p>
+        <input id="ob-cycle" class="bloom-input" type="date" />
+        <button class="bloom-btn" onclick="obNext(2)">Let's Bloom 🌸</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MAIN APP ═══ -->
+<div id="screen-app" class="screen">
+
+  <div class="topbar">
+    <div>
+      <div class="topbar-logo">Bloom 🌸</div>
+      <div class="topbar-tag">you bloom with dignity</div>
+    </div>
+    <div id="user-avatar-wrap"></div>
+  </div>
+
+  <!-- HOME -->
+  <div id="page-home" class="page active">
+    <div id="hru-overlay" class="hru-overlay">
+      <div class="glass-card hru-card">
+        <div class="epipen-badge">💉 epipen is checking in</div>
+        <h3 class="hru-title">How are you feeling right now?</h3>
+        <p class="hru-sub">Be honest. I can take it. Ek word bhi chalega 😌</p>
+        <textarea id="hru-input" class="bloom-textarea" placeholder="good / bad / neet is literally killing me / idk man..."></textarea>
+        <button class="bloom-btn" onclick="submitHRU()">Tell Epipen →</button>
+        <button class="skip-btn" onclick="closeHRU()">skip for now</button>
+      </div>
+    </div>
+
+    <div class="greeting-area">
+      <p class="greeting-time" id="greeting-time">good morning</p>
+      <h2 class="greeting-name">hey, <span id="greeting-name-span">bestie</span> 🌸</h2>
+    </div>
+
+    <div class="glass-card epipen-quote-card">
+      <div class="epipen-badge">💉 epipen says</div>
+      <p class="epipen-quote-text" id="epipen-daily-quote">loading today's message...</p>
+    </div>
+
+    <p class="section-label">how's the vibe today?</p>
+    <div class="mood-grid">
+      <button class="mood-btn" onclick="selectMood(this,'🌧️','stormy')">🌧️</button>
+      <button class="mood-btn" onclick="selectMood(this,'😔','low')">😔</button>
+      <button class="mood-btn" onclick="selectMood(this,'😐','meh')">😐</button>
+      <button class="mood-btn" onclick="selectMood(this,'🌸','okay')">🌸</button>
+      <button class="mood-btn" onclick="selectMood(this,'✨','glowing')">✨</button>
+    </div>
+
+    <div class="cards-row">
+      <div class="glass-card mini-card">
+        <div class="mini-label">🌙 womenstrual</div>
+        <div class="mini-value" id="cycle-day-home">—</div>
+        <div class="mini-sub" id="cycle-phase-home">tap cycle tab</div>
+      </div>
+      <div class="glass-card mini-card">
+        <div class="mini-label">💭 today's mood</div>
+        <div class="mini-value" id="last-mood-home">—</div>
+        <div class="mini-sub" id="last-mood-time">not logged yet</div>
+      </div>
+    </div>
+
+    <button class="vent-pulse-btn" onclick="goPage('epipen', document.querySelector('.nav-item:nth-child(2)'))">
+      feeling frustrated? vent it out 💉
+    </button>
+
+    <div id="random-checkin" class="glass-card checkin-strip" style="display:none">
+      <span id="checkin-text"></span>
+      <button onclick="this.parentElement.style.display='none'" class="checkin-x">✕</button>
+    </div>
+  </div>
+
+  <!-- EPIPEN -->
+  <div id="page-epipen" class="page">
+    <div class="epipen-header">
+      <div class="epipen-avatar-wrap">
+        <div class="epipen-avatar">💉</div>
+        <div class="epipen-glow"></div>
+      </div>
+      <div class="epipen-info">
+        <h2 class="epipen-name-display" id="epipen-display-name">Epipen</h2>
+        <p class="epipen-status-text">always here. always yours. 🌸</p>
+      </div>
+      <button class="rename-btn" onclick="renameEpipen()">✏️</button>
+    </div>
+
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="vent" onclick="setMode(this,'vent')">🌿 Vent</button>
+      <button class="mode-tab" data-mode="argue" onclick="setMode(this,'argue')">👊 Argue</button>
+      <button class="mode-tab" data-mode="anger" onclick="setMode(this,'anger')">🔥 Release</button>
+    </div>
+
+    <div id="chat-messages" class="chat-messages">
+      <div class="chat-bubble epipen-bubble intro-bubble">
+        hey 🌸 I'm Epipen. vent, fight me, scream — I'm here for all of it. what's going on?
+      </div>
+    </div>
+
+    <div class="chat-input-wrap">
+      <textarea id="chat-input" class="chat-textarea" placeholder="tell me everything..." rows="2"></textarea>
+      <button id="chat-send" class="chat-send-btn" onclick="sendMessage()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- CYCLE -->
+  <div id="page-cycle" class="page">
+    <h2 class="page-title">🌙 Womenstrual Tracker</h2>
+    <p class="page-sub">your cycle, your terms — no judgment here 🌸</p>
+
+    <div class="glass-card cycle-status-card">
+      <div class="cycle-day-big" id="cycle-day-big">Day —</div>
+      <div class="cycle-phase-name" id="cycle-phase-name">tracking your phase...</div>
+      <div class="cycle-phase-desc" id="cycle-phase-desc">set your cycle start date to begin</div>
+    </div>
+
+    <!-- CALENDAR -->
+    <div class="glass-card calendar-wrap">
+      <div class="cal-header">
+        <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
+        <span class="cal-title" id="cal-title"></span>
+        <button class="cal-nav" onclick="changeMonth(1)">›</button>
+      </div>
+      <div class="cal-days-header">
+        <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div class="cal-legend">
+        <span class="legend-dot period-dot"></span><span>period day</span>
+        <span class="legend-dot today-dot"></span><span>today</span>
+      </div>
+      <div class="range-btns">
+        <button class="cycle-action-btn" onclick="setRangeMode('start')">🔴 Set Period Start</button>
+        <button class="cycle-action-btn secondary" onclick="setRangeMode('end')">🟢 Set Period End</button>
+        <button class="cycle-action-btn clear" onclick="clearSelection()">✕ Clear</button>
+      </div>
+      <p class="range-hint" id="range-hint">Tap a date to mark, or use buttons to set a range 🌸</p>
+    </div>
+
+    <p class="section-label">how's your body today?</p>
+    <div class="symptom-grid">
+      <button class="symptom-btn" onclick="toggleSymptom(this)">cramps from hell 🔥</button>
+      <button class="symptom-btn" onclick="toggleSymptom(this)">bloated queen 👑</button>
+      <button class="symptom-btn" onclick="toggleSymptom(this)">emotional wreck 🌊</button>
+      <button class="symptom-btn" onclick="toggleSymptom(this)">headache szn 💀</button>
+      <button class="symptom-btn" onclick="toggleSymptom(this)">tired but thriving 😮‍💨</button>
+      <button class="symptom-btn" onclick="toggleSymptom(this)">mood swings loading 🔄</button>
+      <button class="symptom-btn" onclick="toggleSymptom(this)">actually fine today ✨</button>
+      <button class="symptom-btn" onclick="toggleSymptom(this)">back pain arc 😭</button>
+      <button class="symptom-btn" onclick="toggleSymptom(this)">appetite: unhinged 🍫</button>
+      <button class="symptom-btn" onclick="toggleSymptom(this)">skin being dramatic 💅</button>
+    </div>
+    <button class="bloom-btn" style="margin-top:1rem" onclick="saveSymptoms()">Save Today 🌸</button>
+  </div>
+
+  <!-- COMFORT -->
+  <div id="page-comfort" class="page">
+    <h2 class="page-title">🌸 Comfort Corner</h2>
+    <p class="page-sub">when the world is too much — land here softly</p>
+    <div class="gem-grid">
+      <div class="gem-card gem-pink glass-card" onclick="openComfort('meme')">
+        <div class="gem-emoji">😭</div>
+        <div class="gem-title">Meme Therapy</div>
+        <div class="gem-sub">relatable chaos energy</div>
+      </div>
+      <div class="gem-card gem-purple glass-card" onclick="openComfort('glow')">
+        <div class="gem-emoji">✨</div>
+        <div class="gem-title">Glow Tips</div>
+        <div class="gem-sub">skin & self care</div>
+      </div>
+      <div class="gem-card gem-teal glass-card" onclick="openComfort('dream')">
+        <div class="gem-emoji">🌠</div>
+        <div class="gem-title">Dream Fuel</div>
+        <div class="gem-sub">aim high, queen</div>
+      </div>
+      <div class="gem-card gem-amber glass-card" onclick="openComfort('surprise')">
+        <div class="gem-emoji">💉</div>
+        <div class="gem-title">Epipen Surprise</div>
+        <div class="gem-sub">he has something to say</div>
+      </div>
+    </div>
+    <div id="comfort-content" class="glass-card comfort-content-card" style="display:none">
+      <div id="comfort-inner"></div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div id="page-history" class="page">
+    <h2 class="page-title">📖 Your Journey</h2>
+    <p class="page-sub">everything you've felt, survived, and grown through</p>
+    <div id="history-list" class="history-list">
+      <p class="empty-state">your story starts the moment you vent 🌸</p>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <div class="nav-item active" onclick="goPage('home',this)"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></div>
+    <div class="nav-item" onclick="goPage('epipen',this)"><span class="nav-icon">💉</span><span class="nav-label">Epipen</span></div>
+    <div class="nav-item" onclick="goPage('cycle',this)"><span class="nav-icon">🌙</span><span class="nav-label">Cycle</span></div>
+    <div class="nav-item" onclick="goPage('comfort',this)"><span class="nav-icon">🌸</span><span class="nav-label">Comfort</span></div>
+    <div class="nav-item" onclick="goPage('history',this)"><span class="nav-icon">📖</span><span class="nav-label">History</span></div>
+  </nav>
+
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
